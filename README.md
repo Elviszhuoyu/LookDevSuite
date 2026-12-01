@@ -2,56 +2,60 @@
 
 <h1 align="center">LookDevSuite</h1>
 
-<p align="center"><strong>用 UE 的环境光做 Painter 的绘制参考，改完贴图回 UE 对照。</strong><br>给材质美术和 TA 的灯光、质检与审图工作台。</p>
+<p align="center"><strong>在 UE 看灯光和材质，把当前环境带到 Painter，改完贴图再回同一机位看。</strong><br>面向材质美术和 TA 的布光、质检与审图工作台。</p>
 
 <p align="center"><strong>简体中文</strong> · <a href="README.en.md">English</a></p>
 
-<p align="center"><a href="#工具一览">工具一览</a> · <a href="#快速开始">快速开始</a> · <a href="#兼容范围">兼容范围</a> · <a href="INSTALL.md">安装指南</a></p>
-
-## 在标准棚里看材质
-
-做材质时，换一盏灯就可能看不清变化来自贴图还是光线。LookDevSuite 提供一间 18% 中灰棚、一组能随时切换的材质通道，以及固定机位的改前改后回看。需要在 Painter 里继续画时，也可以把当前 UE 场景的环境光带过去做参考。
-
-[![UE 与 Substance 3D Painter 实拍对照。上排是八个色块，下排是镜面球和漫反射球](docs/images/studio-calibration.png)](docs/images/studio-calibration.png)
-
-这张图来自 UE 5.3.2 与 Substance 3D Painter 的标准棚实拍。上排观察无光照色卡，下排两侧使用同一份软箱环境，Painter 手动启用了棚拍预览。镜面球可以核对反光的位置，漫反射球适合观察明暗过渡。高光形状、反射和间接光仍随渲染器变化，交付前以 UE 项目中的表现为准。
+<p align="center"><a href="https://github.com/Elviszhuoyu/LookDevSuite/releases/tag/v0.1.0"><strong>下载 Windows v0.1.0</strong></a> · <a href="INSTALL.md">安装指南</a> · <a href="#工具一览">实机图解</a> · <a href="#兼容范围">兼容范围</a></p>
 
 ## 工具一览
 
 ### 灯光预设
 
-把模型放进 **18% 中灰棚**，先在中性灯光下看底色和材质层次，再换晨光、正午、阴天或夜间轮廓光。转动灯光看高光怎么走，就能判断粗糙度的变化是否符合预期。检查完可以回到原关卡继续工作。
+在 UE 选中模型，点「打开标准棚」。先用中性棚拍检查漫反射与高光，再切晨光、阴天或夜间轮廓光看材质在不同灯光下是否读得清。确认后回到目标关卡看实际受光。
+
+[![UE 的灯光预设面板，以及同一模型在中性标准棚和目标光照环境的实拍](docs/images/lighting-workflow.png)](docs/images/lighting-workflow.png)
 
 ### 材质质检
 
-从最终光照切到 **BaseColor、粗糙度或金属度**，先找到问题来自哪个通道。用斑马纹找过亮的高光，用 False Color 看曝光层级。贴图体检会先列出异常，可以按材质槽展开查看源文件和贴图设置。
+在「质检」里依次切换 Lit、PBR 越界和 False Color。图中的 PBR 越界标出了面罩上的反射率异常，False Color 显示不同区域的曝光分布。想追到贴图，可单看 BaseColor、粗糙度、金属度或法线，也可在贴图体检中展开对应材质槽。
+
+[![真实的 UE 后处理质检面板和同机位 Lit、PBR 越界与 False Color 对比](docs/images/inspection-workflow.png)](docs/images/inspection-workflow.png)
 
 ### 拍摄与审图
 
-锁定机位给模型拍下改前图。覆盖导出贴图后，回 UE 重导并用同一机位拍改后，两张图并排看细节变化。需要发给同事审阅时，可批量出图，并在浏览器审图台切换画面和查看亮度波形。
+选中模型并调整机位，点击「拍下改前」。在 Painter 改好后导出覆盖源图，回 UE 点「重导并看改后」。两张图用同一机位拍摄。示例里，重导后头盔上沿多了一笔青色，标准棚和目标环境都能看到。需要发给同事审阅时，也可批拍并在浏览器审图台查看。
 
-### UE ↔ Painter 同步
+[![UE 回看按钮以及目标光照环境中的同机位改前与重导后画面](docs/images/review-workflow.png)](docs/images/review-workflow.png)
 
-在 UE 捕获模型所在位置的环境光，送到 Painter 作为绘制参考。Painter 保留已有工程的色彩管理设置，随时可以还原同步前的环境。改完贴图，回 UE 的目标关卡看最终光照表现。
+### UE ↔ Painter 环境同步
+
+在 UE 点「抓光并推送至 SP」，回到 Painter 点「刷新」，再点「同步 UE 环境光」。Painter 保留工程色彩设置，随时可以还原同步前的环境。
+
+[![UE 的抓光并推送和 Painter 的同步环境光按钮，以及实际操作顺序](docs/images/sync-workflow.png)](docs/images/sync-workflow.png)
+
+下面用同一套 8 位底色贴图做实机对照。第一组看无光照的固有色，后两组看标准棚与目标光照下的受光。金属高光、反射和间接光会随宿主变化，贴图交付前以 UE 目标关卡的画面为准。
+
+[![同一模型在 UE 与 Painter 中的固有色、标准棚受光和目标光照环境受光对照](docs/images/material-lighting-comparison.png)](docs/images/material-lighting-comparison.png)
+
+[查看色卡、镜面球与漫反射球的标准棚补充对照](docs/images/studio-calibration.png)
 
 ## 快速开始
 
-v0.1.0 安装包完成发布准备后，将在 [Releases](https://github.com/Elviszhuoyu/LookDevSuite/releases) 提供下载。
-
-1. 完整解压 Windows 发布包。运行安装助手选择 UE 和 Painter 的安装位置，也可以直接用包内的 `Payload` 手动安装。点击前先关闭相应宿主。 [安装指南](INSTALL.md)
-2. 在 UE 的「编辑 → 插件」启用 LookDevSuite，重开后从编辑器工具栏打开面板。在 Painter 的「Python」菜单启用 `LookDev_SP_Sync`。
-3. 在 UE 大纲选中模型，打开标准棚。先切一次固有色确认底色，再回到实拍光照。进入「同步」，可把当前环境发送到 Painter。
+1. 从 [v0.1.0 发布页](https://github.com/Elviszhuoyu/LookDevSuite/releases/tag/v0.1.0) 下载 Windows ZIP 和 SHA-256 文件。
+2. 关闭 UE 和 Painter，完整解压后双击 `LookDevSuite-Setup.exe`。也可以手动复制包内的 `Payload`。 [安装指南](INSTALL.md)
+3. 在 UE 工具栏打开 LookDevSuite，在 Painter 的「Python」菜单启用 `LookDev_SP_Sync`。
 
 ## 兼容范围
 
-| 宿主 | 验证口径 |
+| 宿主 | 验证范围 |
 | --- | --- |
-| Unreal Engine 5.3.2 | 主基准版本。纯 Content + Python，插件免 C++ 编译。 |
-| Unreal Engine 5.6 / 5.8 | 只读兼容范围。插件母版资产由 UE 5.3 保存。 |
-| Substance 3D Painter 11.0.3 | 伴侣插件实测版本。使用宿主 Python 与 Qt。 |
+| Unreal Engine 5.3.2 | 实机基准。Content + Python，UE 插件免 C++ 编译。 |
+| Unreal Engine 5.6.1／5.8.4 | 只读实机验证。母版资产以 UE 5.3 保存。 |
+| Substance 3D Painter 11.0.3 | 同步卡片已实测，使用 Painter 提供的 Python 和 Qt。 |
 
 ## 和 DCC-AssetForge 一起用
 
-DCC-AssetForge 负责交接模型和贴图，LookDevSuite 负责看灯光、查材质和记录改动。两套工具独立安装，上游可按需通过现有接口把 UE 资产送进 LookDevSuite 的标准棚。 [DCC-AssetForge](https://github.com/Elviszhuoyu/DCC-AssetForge)
+DCC-AssetForge 负责交接模型和贴图，LookDevSuite 负责看灯光、查材质和记录改动。两套工具独立安装，上游可以按需将 UE 资产送进 LookDevSuite 的标准棚。 [DCC-AssetForge](https://github.com/Elviszhuoyu/DCC-AssetForge)
 
 开发者 **卓雨 / Elviszhuoyu** · [Zhuoyu Labs](https://work.zhuoyulabs.com)
