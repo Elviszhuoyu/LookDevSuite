@@ -8,7 +8,7 @@
 
 <p align="center"><a href="https://github.com/Elviszhuoyu/LookDevSuite/releases/tag/v0.2.0"><strong>Download v0.2.0 for Windows</strong></a> · <a href="INSTALL.en.md">Installation guide</a> · <a href="docs/SHOWCASE.en.md">Workflow gallery</a></p>
 
-[![Unreal studio with the full LookDevSuite Environment panel beside the model viewport](docs/images/v0.2/console-overview.png)](docs/images/v0.2/console-overview.png)
+[![A narrow Environment panel beside the default 18% gray studio, with the color chart cube and four material spheres](docs/images/v0.2/studio-default-overview.png)](docs/images/v0.2/studio-default-overview.png)
 
 ## Toolkit
 

@@ -8,7 +8,7 @@
 
 <p align="center"><a href="https://github.com/Elviszhuoyu/LookDevSuite/releases/tag/v0.2.0"><strong>下载 Windows v0.2.0</strong></a> · <a href="INSTALL.md">安装指南</a> · <a href="docs/SHOWCASE.md">实机图集</a></p>
 
-[![UE 标准棚全界面，左侧为 LookDevSuite 环境页，右侧为模型视口](docs/images/v0.2/console-overview.png)](docs/images/v0.2/console-overview.png)
+[![左侧是窄长的环境面板，右侧是 18% 标准灰棚中的色卡立方体和四颗材质球](docs/images/v0.2/studio-default-overview.png)](docs/images/v0.2/studio-default-overview.png)
 
 ## 工具一览
 
