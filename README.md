@@ -38,11 +38,17 @@
 
 ### UE ↔ Painter 环境同步
 
-在 UE 抓光并推送，在 Painter 刷新后点「同步 UE 环境光」。回到 UE 重导贴图，再用原机位回看修改。环境同步保留 Painter 项目色彩设置，可随时还原同步前的环境。
+在 UE 的「同步」页点「抓光并推送至 SP」，再到 Painter 的 LookDev Sync 侧栏点「刷新」和「同步 UE 环境光」。需要退回时，点「还原同步前环境」。
+
+[![UE 同步页的「抓光并推送至 SP」按钮，以及 Painter 侧栏的「刷新」「同步 UE 环境光」和「还原同步前环境」](docs/images/v0.2/painter-sync.png)](docs/images/v0.2/painter-sync.png)
+
+同步会保留 Painter 项目的色彩设置。
 
 [![同一套模型和贴图在 Unreal 与 Painter 的固有色、标准棚及目标光照对照](docs/images/v0.2/painter-comparison.png)](docs/images/v0.2/painter-comparison.png)
 
 对照图使用同一组 8 位底色贴图。不同渲染器的高光、反射和间接光会变化，交付前以 UE 目标关卡的画面为准。
+
+需要回看贴图改动时，回到 UE 重导贴图，再用原机位对照。
 
 ## 快速开始
 

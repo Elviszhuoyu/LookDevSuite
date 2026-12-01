@@ -38,11 +38,17 @@ Open any view, drag the wipe to compare Lit with a captured QA pass, or use the 
 
 ### Unreal ↔ Painter sync
 
-Send the lighting from Unreal, then refresh and sync it in Painter. After bringing the updated textures back into Unreal, revisit the same camera. The sync preserves the Painter project's color settings, and you can restore the previous environment.
+In Unreal's Sync tab, capture and send the environment to Painter. In Painter's LookDev Sync panel, click Refresh, then Sync UE Environment Lighting. Use Restore Previous Environment to switch back.
+
+[![The environment capture button in Unreal and the refresh, sync, and restore controls in Painter’s LookDev Sync panel](docs/images/v0.2/painter-sync.png)](docs/images/v0.2/painter-sync.png)
+
+Sync preserves the Painter project's color settings.
 
 [![The same textured model in Unreal and Painter, compared in BaseColor, studio lighting, and target lighting](docs/images/v0.2/painter-comparison.png)](docs/images/v0.2/painter-comparison.png)
 
 The comparisons use the same 8-bit BaseColor textures. Highlights, reflections, and indirect light vary by renderer. Check the final look in the target Unreal level.
+
+To review texture edits, reimport them in Unreal and return to the original camera.
 
 ## Quick start
 
