@@ -1,61 +1,67 @@
-<p align="center"><img src="docs/images/lookdevsuite.png" width="72" height="72" alt="LookDevSuite 图标"></p>
+<p align="center"><img src="docs/images/lookdevsuite.png" width="64" height="64" alt="LookDevSuite 图标"></p>
 
 <h1 align="center">LookDevSuite</h1>
 
-<p align="center"><strong>在 UE 看灯光和材质，把当前环境带到 Painter，改完贴图再回同一机位看。</strong><br>面向材质美术和 TA 的布光、质检与审图工作台。</p>
+<p align="center"><strong>在 Unreal 打光、检查材质、摆机位，把场景光带到 Painter。</strong></p>
 
 <p align="center"><strong>简体中文</strong> · <a href="README.en.md">English</a></p>
 
-<p align="center"><a href="https://github.com/Elviszhuoyu/LookDevSuite/releases/tag/v0.1.0"><strong>下载 Windows v0.1.0</strong></a> · <a href="INSTALL.md">安装指南</a> · <a href="#工具一览">实机图解</a> · <a href="#兼容范围">兼容范围</a></p>
+<p align="center"><a href="https://github.com/Elviszhuoyu/LookDevSuite/releases/tag/v0.2.0"><strong>下载 Windows v0.2.0</strong></a> · <a href="INSTALL.md">安装指南</a> · <a href="docs/SHOWCASE.md">实机图集</a></p>
+
+[![UE 标准棚全界面，左侧为 LookDevSuite 环境页，右侧为模型视口](docs/images/v0.2/console-overview.png)](docs/images/v0.2/console-overview.png)
 
 ## 工具一览
 
 ### 灯光预设
 
-在 UE 选中模型，点「打开标准棚」。先用中性棚拍检查漫反射与高光，再切晨光、阴天或夜间轮廓光看材质在不同灯光下是否读得清。确认后回到目标关卡看实际受光。
+选中模型进标准棚，先用中性光检查底色和高光，再切晨光、阴天或夜间轮廓光。回到目标关卡，看同一材质在最终环境里是否读得清。
 
-[![UE 的灯光预设面板，以及同一模型在中性标准棚和目标光照环境的实拍](docs/images/lighting-workflow.png)](docs/images/lighting-workflow.png)
+[![标准棚的光照预设，以及同一模型在棚景与目标环境中的受光](docs/images/v0.2/lighting-presets.png)](docs/images/v0.2/lighting-presets.png)
 
 ### 材质质检
 
-在「质检」里依次切换 Lit、PBR 越界和 False Color。图中的 PBR 越界标出了面罩上的反射率异常，False Color 显示不同区域的曝光分布。想追到贴图，可单看 BaseColor、粗糙度、金属度或法线，也可在贴图体检中展开对应材质槽。
+切到 PBR 越界看反射率，切到 Zebra 或伪彩看曝光。也可以单看固有色、粗糙度、金属度、法线，或者按材质槽检查贴图。
 
-[![真实的 UE 后处理质检面板和同机位 Lit、PBR 越界与 False Color 对比](docs/images/inspection-workflow.png)](docs/images/inspection-workflow.png)
+[![同机位的实拍、PBR 越界与伪彩对照，以及 UE 质检控件](docs/images/v0.2/material-inspection.png)](docs/images/v0.2/material-inspection.png)
 
 ### 拍摄与审图
 
-选中模型并调整机位，点击「拍下改前」。在 Painter 改好后导出覆盖源图，回 UE 点「重导并看改后」。两张图用同一机位拍摄。示例里，重导后头盔上沿多了一笔青色，标准棚和目标环境都能看到。需要发给同事审阅时，也可批拍并在浏览器审图台查看。
+拖动黄色机位，UE 视口跟随取景。常用角度可存成机位组。选好画幅和质检通道后批拍，浏览器报告会按视角收齐画面。
 
-[![UE 回看按钮以及目标光照环境中的同机位改前与重导后画面](docs/images/review-workflow.png)](docs/images/review-workflow.png)
+[![3D 机位舞台、实时联动开关和取景视口](docs/images/v0.2/live-camera-stage.png)](docs/images/v0.2/live-camera-stage.png)
+
+在报告中放大任意机位，拖卷帘对照实拍和质检图，或打开 Luma 与 RGB 示波器看全图的亮度及通道分布。角色和竖长道具可用 3:4 画幅，最长边可选 2K。 [看批拍和审图实图](docs/SHOWCASE.md#从摆机位到审图)
+
+[![多机位批拍的网页总览。每个视角可以切换实际拍摄的质检通道](docs/images/v0.2/batch-gallery.png)](docs/images/v0.2/batch-gallery.png)
+
+[![全屏审图的亮度波形、RGB 分量和全图曝光统计](docs/images/v0.2/report-scopes.png)](docs/images/v0.2/report-scopes.png)
 
 ### UE ↔ Painter 环境同步
 
-在 UE 点「抓光并推送至 SP」，回到 Painter 点「刷新」，再点「同步 UE 环境光」。Painter 保留工程色彩设置，随时可以还原同步前的环境。
+在 UE 抓光并推送，在 Painter 刷新后点「同步 UE 环境光」。回到 UE 重导贴图，再用原机位回看修改。环境同步保留 Painter 项目色彩设置，可随时还原同步前的环境。
 
-[![UE 的抓光并推送和 Painter 的同步环境光按钮，以及实际操作顺序](docs/images/sync-workflow.png)](docs/images/sync-workflow.png)
+[![同一套模型和贴图在 Unreal 与 Painter 的固有色、标准棚及目标光照对照](docs/images/v0.2/painter-comparison.png)](docs/images/v0.2/painter-comparison.png)
 
-下面用同一套 8 位底色贴图做实机对照。第一组看无光照的固有色，后两组看标准棚与目标光照下的受光。金属高光、反射和间接光会随宿主变化，贴图交付前以 UE 目标关卡的画面为准。
-
-[![同一模型在 UE 与 Painter 中的固有色、标准棚受光和目标光照环境受光对照](docs/images/material-lighting-comparison.png)](docs/images/material-lighting-comparison.png)
-
-[查看色卡、镜面球与漫反射球的标准棚补充对照](docs/images/studio-calibration.png)
+对照图使用同一组 8 位底色贴图。不同渲染器的高光、反射和间接光会变化，交付前以 UE 目标关卡的画面为准。
 
 ## 快速开始
 
-1. 从 [v0.1.0 发布页](https://github.com/Elviszhuoyu/LookDevSuite/releases/tag/v0.1.0) 下载 Windows ZIP 和 SHA-256 文件。
-2. 关闭 UE 和 Painter，完整解压后双击 `LookDevSuite-Setup.exe`。也可以手动复制包内的 `Payload`。 [安装指南](INSTALL.md)
-3. 在 UE 工具栏打开 LookDevSuite，在 Painter 的「Python」菜单启用 `LookDev_SP_Sync`。
+1. 下载 [Windows 安装包](https://github.com/Elviszhuoyu/LookDevSuite/releases/download/v0.2.0/LookDevSuite-v0.2.0-Win64.zip) 与 [SHA-256 校验文件](https://github.com/Elviszhuoyu/LookDevSuite/releases/download/v0.2.0/LookDevSuite-v0.2.0-Win64.zip.sha256)。
+2. 关闭 UE 和 Painter，完整解压后运行 `LookDevSuite-Setup.exe`。也可按宿主目录手动复制包内的 `Payload`。 [安装指南](INSTALL.md)
+3. 在 UE 工具栏打开 LookDevSuite。在 Painter 的「Python」菜单启用 `LookDev_SP_Sync`。
 
 ## 兼容范围
 
-| 宿主 | 验证范围 |
+| 宿主 | 使用范围 |
 | --- | --- |
-| Unreal Engine 5.3.2 | 实机基准。Content + Python，UE 插件免 C++ 编译。 |
-| Unreal Engine 5.6.1／5.8.4 | 只读实机验证。母版资产以 UE 5.3 保存。 |
-| Substance 3D Painter 11.0.3 | 同步卡片已实测，使用 Painter 提供的 Python 和 Qt。 |
+| Unreal Engine 5.3.2 | 主开发与验收版本。UE 插件免 C++ 编译。 |
+| Unreal Engine 5.6 / 5.8 | 只读兼容。插件母版资产在 UE 5.3 保存。 |
+| Substance 3D Painter 11.0.3 | 环境同步卡片使用 Painter 自带的 Python 和 Qt。 |
 
-## 和 DCC-AssetForge 一起用
+## 关于与授权
 
-DCC-AssetForge 负责交接模型和贴图，LookDevSuite 负责看灯光、查材质和记录改动。两套工具独立安装，上游可以按需将 UE 资产送进 LookDevSuite 的标准棚。 [DCC-AssetForge](https://github.com/Elviszhuoyu/DCC-AssetForge)
+LookDevSuite 与 DCC-AssetForge 独立安装。LookDevSuite 保留把 UE 资产送进标准棚的调用入口。 [DCC-AssetForge](https://github.com/Elviszhuoyu/DCC-AssetForge)
+
+安装包附运行文件，授权以随包 `NOTICE.md` 为准。公开仓提供说明和经脱敏的展示图。
 
 开发者 **卓雨 / Elviszhuoyu** · [Zhuoyu Labs](https://work.zhuoyulabs.com)
