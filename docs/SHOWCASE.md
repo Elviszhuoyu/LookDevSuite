@@ -56,7 +56,7 @@
 
 同一套贴图在 **固有色（BaseColor）**、**标准棚受光** 与 **正式关卡目标受光** 三种条件下的 UE 与 Painter 实拍对照：
 
-[![同一套贴图在 UE 与 Painter 的固有色、标准棚受光与目标光照受光三组实拍对照](images/v1.0/shared/ue_painter_model_comparison.png)](images/v1.0/shared/ue_painter_model_comparison.png)
+[![同一套贴图在 UE 与 Painter 的固有色、标准棚受光与目标光照受光三组实拍对照](images/v1.0/zh/10_UE_Painter_Comparison_ZH.png)](images/v1.0/zh/10_UE_Painter_Comparison_ZH.png)
 
 ## 9. 四版 UE 预编译实机验证与游戏打包零污染
 

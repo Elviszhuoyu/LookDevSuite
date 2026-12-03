@@ -70,7 +70,7 @@ LookDevSuite 将日常材质检视、曝光校验、多机位交图与 Substance
 
 下面使用同一套 8 位底色与 PBR 贴图，依次对比 **固有色（BaseColor）**、**18% 标准棚受光** 与 **UE 正式关卡目标光照** 三种观察方式下的 UE 与 Painter 实拍画面，直观验证色彩还原与主光方位同步效果：
 
-[![同一套贴图在 Unreal Engine 与 Substance 3D Painter 的固有色、标准棚受光与目标光照受光三组实拍对照](docs/images/v1.0/shared/ue_painter_model_comparison.png)](docs/images/v1.0/shared/ue_painter_model_comparison.png)
+[![同一套贴图在 Unreal Engine 与 Substance 3D Painter 的固有色、标准棚受光与目标光照受光三组实拍对照](docs/images/v1.0/zh/10_UE_Painter_Comparison_ZH.png)](docs/images/v1.0/zh/10_UE_Painter_Comparison_ZH.png)
 
 > **诚实渲染说明**：Substance 3D Painter 视口与 UE5 Lumen / 延迟渲染对间接光、反射与高光波瓣的计算存在差异。同步环境球用于提供准确的主光方向、色温与明暗绘制参考，最终视觉定版请始终以 UE5 目标关卡为准。
 

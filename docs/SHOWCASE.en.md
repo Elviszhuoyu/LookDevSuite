@@ -54,7 +54,7 @@ Review multi-angle passes, wipe comparisons, Luma Waveform, and RGB Parade scope
 
 Same texture set compared side by side across **BaseColor**, **Neutral Studio lighting**, and **Target Level lighting** in Unreal Engine and Substance 3D Painter:
 
-[![Unreal Engine vs Substance 3D Painter model lighting and color comparison across BaseColor, Studio, and Target Level](images/v1.0/shared/ue_painter_model_comparison.png)](images/v1.0/shared/ue_painter_model_comparison.png)
+[![Unreal Engine vs Substance 3D Painter model lighting and color comparison across BaseColor, Studio, and Target Level](images/v1.0/en/10_UE_Painter_Comparison_EN.png)](images/v1.0/en/10_UE_Painter_Comparison_EN.png)
 
 ## 9. Multi-Version Prebuilt Toolbar Verification & Packaging Safety
 

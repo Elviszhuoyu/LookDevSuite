@@ -70,7 +70,7 @@ Capture a 16-bit floating-point HDR panorama (`RTF_RGBA16f`) from your active Un
 
 Side-by-side real captures using the exact same texture set across **BaseColor**, **18% Neutral Studio lighting**, and **Target Unreal Level lighting** in Unreal Engine and Substance 3D Painter:
 
-[![Unreal Engine vs Substance 3D Painter comparison across BaseColor, Studio lighting, and Target Level lighting with the same texture set](docs/images/v1.0/shared/ue_painter_model_comparison.png)](docs/images/v1.0/shared/ue_painter_model_comparison.png)
+[![Unreal Engine vs Substance 3D Painter comparison across BaseColor, Studio lighting, and Target Level lighting with the same texture set](docs/images/v1.0/en/10_UE_Painter_Comparison_EN.png)](docs/images/v1.0/en/10_UE_Painter_Comparison_EN.png)
 
 > **Honest Renderer Note**: Substance 3D Painter's viewport and Unreal Engine's Deferred/Lumen renderer handle indirect bounce, specular lobes, and tone mapping differently. Synced HDRI provides an accurate lighting direction, color temperature, and value reference while painting — always perform final visual sign-off inside your target Unreal level.
 
